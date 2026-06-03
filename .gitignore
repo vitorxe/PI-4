@@ -1,0 +1,17 @@
+﻿# Dados brutos e processados (arquivos grandes)
+data/raw/
+data/processed/
+*.parquet
+*.csv
+
+# Ambiente virtual
+envs/
+*.env
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+__pycache__/
+
+# Sistema
+.DS_Store
+Thumbs.db
