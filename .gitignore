@@ -1,17 +1,23 @@
-﻿# Dados brutos e processados (arquivos grandes)
+# Dados brutos pesados do Comex Stat (> 70–102 MB cada)
 data/raw/
-data/processed/
-*.parquet
-*.csv
+data/EXP_*.csv
 
-# Ambiente virtual
+# Artefatos locais > 100 MB (reconstruídos em ~3s via `python src/etl.py --from-parquet`)
+data/processed/fato_exportacoes.parquet
+*.duckdb
+*.duckdb.wal
+
+# Ambientes virtuais
 envs/
+.venv/
+venv/
 *.env
 
-# Jupyter checkpoints
+# Jupyter checkpoints e cache Python
 .ipynb_checkpoints/
 __pycache__/
+*.pyc
 
-# Sistema
+# Sistema operacional
 .DS_Store
 Thumbs.db
