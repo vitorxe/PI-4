@@ -1,0 +1,8 @@
+{
+  "n_train_2019_2022": 42418,
+  "n_val_2023": 10875,
+  "n_test_2024": 10874,
+  "best_alpha_ridge": 2.0,
+  "n_features_ohe": 1035,
+  "n_pares_sh2_bloco": 1011
+}

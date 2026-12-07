@@ -1,0 +1,509 @@
+% ==========================================================
+% TEMPLATE PROFISSIONAL IESB - ARTIGO / RELATÓRIO TÉCNICO P2
+% Curso: Ciência de Dados e Inteligência Artificial
+% Formato ABNT (abntex2)
+% ==========================================================
+
+\documentclass[
+    12pt,
+    oneside,
+    a4paper,
+    chapter=TITLE,
+    section=TITLE
+]{abntex2}
+
+% ----------------------------------------------------------
+% PACOTES
+% ----------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{microtype}
+\usepackage{indentfirst}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+
+% ----------------------------------------------------------
+% CITAÇÕES E REFERÊNCIAS ABNT
+% ----------------------------------------------------------
+\usepackage[alf]{abntex2cite}
+
+% ----------------------------------------------------------
+% CORES
+% ----------------------------------------------------------
+\definecolor{iesbRed}{RGB}{170,0,0}
+\definecolor{codegray}{RGB}{245,245,245}
+
+% ----------------------------------------------------------
+% CONFIGURAÇÃO DE CÓDIGOS
+% ----------------------------------------------------------
+\lstset{
+    backgroundcolor=\color{codegray},
+    basicstyle=\ttfamily\footnotesize,
+    frame=single,
+    breaklines=true,
+    numbers=left,
+    numberstyle=\tiny,
+    extendedchars=true,
+    literate={á}{{\'a}}1 {ã}{{\~a}}1 {â}{{\^a}}1 {é}{{\'e}}1 {ê}{{\^e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ô}{{\^o}}1 {õ}{{\~o}}1 {ú}{{\'u}}1 {ç}{{\c{c}}}1 {Á}{{\'A}}1 {Ã}{{\~A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ç}{{\c{C}}}1
+}
+
+% ----------------------------------------------------------
+% CAMPOS INSTITUCIONAIS (EDITAR NOMES DOS INTEGRANTES AQUI)
+% ----------------------------------------------------------
+\newcommand{\iesbcurso}{Graduação em Ciência de Dados e Inteligência Artificial}
+\newcommand{\iesbdisciplina}{Projeto Integrador Aplicado em Ciência de Dados e IA IV}
+\newcommand{\iesbsemestre}{2026/2}
+\newcommand{\iesbautor}{Equipe do Projeto Integrador IV (Editar Nomes)}
+\newcommand{\iesbtitulo}{Impacto da Pandemia da COVID-19 e Dinâmica de Retomada nas Exportações Brasileiras (2018--2024): Uma Abordagem por Modelos Lineares Multivariados, Decomposição Preço--Quantum e Regularização $L_2$}
+
+% ----------------------------------------------------------
+% DADOS ABNTEX
+% ----------------------------------------------------------
+\titulo{\iesbtitulo}
+\autor{\iesbautor}
+\local{Brasília -- DF}
+\data{2026}
+
+\instituicao{
+Centro Universitário IESB\\
+Graduação em Ciência de Dados e Inteligência Artificial
+}
+
+\tipotrabalho{Trabalho Final (P2) --- Artigo Científico}
+\orientador{Profa. Simone de Araújo Góes Assis}
+
+\preambulo{Trabalho Final (Avaliação P2) apresentado à disciplina de Projeto Integrador Aplicado em Ciência de Dados e Inteligência Artificial IV do Curso de Graduação em Ciência de Dados e Inteligência Artificial do Centro Universitário IESB, sob orientação da Profa. Simone de Araújo Góes Assis.}
+
+% ----------------------------------------------------------
+% LAYOUT INSTITUCIONAL (CABEÇALHO/RODAPÉ)
+% ----------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+
+\fancyhead[L]{\footnotesize IESB $\bullet$ \iesbcurso}
+\fancyhead[R]{\footnotesize \thepage}
+
+\fancyfoot[L]{\footnotesize \iesbdisciplina\ $\bullet$ \iesbsemestre}
+\fancyfoot[R]{\footnotesize \iesbautor}
+
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\headheight}{14.5pt}
+
+% ==========================================================
+% INÍCIO DO DOCUMENTO
+% ==========================================================
+\begin{document}
+
+% ----------------------------------------------------------
+% PRÉ-TEXTUAL SEM NUMERAÇÃO VISÍVEL (ABNT)
+% ----------------------------------------------------------
+\pagenumbering{arabic}
+\pagestyle{empty}
+
+% ==========================================================
+% CAPA
+% ==========================================================
+\begin{capa}
+\centering
+
+\IfFileExists{Figuras/IESB_logo.png}{%
+    \includegraphics[width=0.22\textwidth]{Figuras/IESB_logo.png}
+}{%
+    \IfFileExists{figures/IESB_logo.png}{%
+        \includegraphics[width=0.22\textwidth]{figures/IESB_logo.png}
+    }{\vspace{1.2cm}}
+}
+
+\vspace{1.2cm}
+
+{\Large\bfseries CENTRO UNIVERSITÁRIO IESB}
+
+\vspace{0.5cm}
+
+{\large \iesbcurso}
+
+\vfill
+
+{\color{iesbRed}\bfseries\Huge ARTIGO CIENTÍFICO --- P2}
+
+\vspace{1cm}
+
+{\Large \iesbtitulo}
+
+\vfill
+
+\iesbautor
+
+\vspace{0.5cm}
+{\small Professora Orientadora: Simone de Araújo Góes Assis}
+
+\vfill
+
+Brasília -- DF\\
+2026
+
+\end{capa}
+
+% ----------------------------------------------------------
+% FOLHA DE ROSTO
+% ----------------------------------------------------------
+\folhaderosto*
+
+% ----------------------------------------------------------
+% RESUMO (SEÇÃO 3.1)
+% ----------------------------------------------------------
+\begin{resumo}
+
+A pandemia da COVID-19 provocou choques simultâneos de oferta, logística e demanda no comércio internacional, gerando efeitos assimétricos sobre economias exportadoras de \textit{commodities} e bens manufaturados. Este trabalho avalia quantitativamente o impacto da pandemia (2020--2021) e da dinâmica de retomada pós-pandemia (2022--2024) frente ao período pré-pandemia (2018--2019) nas exportações brasileiras, a partir de $10.010.329$ microdados oficiais do MDIC/Comex Stat (US\$~1.953,89 bilhões e 5.133,95 milhões de toneladas) estruturados em Modelo Estrela (DuckDB e Parquet). Para superar a quebra longitudinal de 14,13\% dos códigos NCM de 8 dígitos na revisão SH-2022, a unidade de modelagem foi definida no nível dos 96 capítulos mercantis contínuos (\texttt{CO\_SH2}, 99,89\% do valor FOB). Metodologicamente, integraram-se três modelos lineares complementares: (i) regressão multilinear temporal log-linear com sazonalidade mensal, intervenção em dois estágios e erros-padrão robustos HAC (Newey--West), permitindo a decomposição aditiva exata entre efeito preço e efeito volume (\textit{quantum}) e a construção de trajetória contrafactual sem pandemia; (ii) regressão por Mínimos Quadrados Ponderados (WLS) em painel (\texttt{CO\_SH2} $\times$ Bloco Econômico $\times$ Mês, $N=80.646$) com efeitos fixos e termos de interação; e (iii) modelagem preditiva supervisionada comparando \textit{Baseline} Sazonal ($t-12$), Mínimos Quadrados Ordinários (OLS) e Regressão Ridge ($L_2$) sob validação temporal estrita (treino 2019--2022, validação 2023 e teste 2024). Os resultados confirmam quebra estrutural em dois estágios ($F = 297{,}66$; $p = 5{,}92\times 10^{-35}$): no pós-pandemia, o valor mensal exportado saltou $+48{,}33\%$ ($R^2_{\text{adj}}=0{,}778$; MAPE $= 7{,}35\%$), acumulando excedente líquido de US\$~361,30 bilhões sobre o contrafactual, impulsionado majoritariamente por preços ($69{,}4\%$ do log-efeito; $+31{,}48\%$) frente ao volume físico ($30{,}6\%$; $+12{,}82\%$). Verificou-se forte assimetria setorial e geográfica: durante a pandemia, Produtos Básicos cresceram $+16{,}92\%$ ($p=0{,}026$) enquanto Manufaturados retraíram $-11{,}69\%$ ($p=0{,}053$; $-26{,}00\%$ no Mercosul via WLS, $p=0{,}004$). Na previsão fora da amostra em 2024 ($n=10.874$), a Regressão Ridge ($\alpha = 2$) superou ambos os concorrentes em todas as métricas ($R^2_{\log}=0{,}8951$; $R^2_{\text{US\$}}=0{,}8853$; WAPE $= 29{,}04\%$, redução de $9{,}17$ p.p. frente ao \textit{baseline}). Os resultados alimentam integralmente um \textit{notebook} reproduzível e um \textit{dashboard} interativo em Streamlit com simulador \textit{what-if}.
+
+\vspace{\onelineskip}
+
+\noindent
+\textbf{Palavras-chave}: exportações brasileiras. COVID-19. regressão multilinear. regularização Ridge. Comex Stat.
+
+\end{resumo}
+
+% ----------------------------------------------------------
+% SUMÁRIO E LISTAS
+% ----------------------------------------------------------
+\tableofcontents*
+\listoffigures*
+\listoftables*
+
+% ==========================================================
+% INÍCIO DO TEXTO (NUMERAÇÃO ATIVA)
+% ==========================================================
+\cleardoublepage
+\pagestyle{fancy}
+\textual
+
+% ==========================================================
+% 3.2 INTRODUÇÃO
+% ==========================================================
+\chapter{Introdução}
+
+A eclosão da pandemia da COVID-19 em 2020 constituiu um dos choques exógenos mais abruptos da história recente do comércio internacional. Medidas de distanciamento social, paralisação de cadeias industriais globais, congestionamento portuário e estímulos fiscais e monetários alteraram simultaneamente os fluxos físicos e os preços relativos das mercadorias transacionadas globalmente \cite{wto2021,baldwin2020}. Para o Brasil --- cuja pauta exportadora combina protagonismo em \textit{commodities} agrícolas, energéticas e minerais com segmentos manufaturados fortemente integrados à América do Sul ---, compreender a natureza e a persistência desse choque é essencial tanto para políticas públicas comerciais quanto para o planejamento estratégico de empresas exportadoras e operadores logísticos.
+
+Análises puramente descritivas de séries agregadas, contudo, frequentemente mascaram dois fenômenos críticos: primeiro, a distinção entre crescimento impulsionado por valorização de preços internacionais (\textit{efeito preço}) e expansão efetiva da quantidade embarcada (\textit{efeito volume} ou \textit{quantum}); segundo, a heterogeneidade setorial e geográfica, pela qual ganhos expressivos em produtos básicos podem ocultar retrações profundas em bens industriais e parceiros regionais específicos.
+
+Diante desse contexto, este estudo busca responder à seguinte \textbf{questão central de pesquisa}: \textit{qual foi o impacto líquido da pandemia da COVID-19 (2020--2021) e da dinâmica de retomada pós-pandemia (2022--2024), em comparação ao período pré-pandemia (2018--2019), sobre o valor, o volume físico, os preços unitários e a composição setorial e geográfica das exportações brasileiras?}
+
+O \textbf{objetivo geral} consiste em modelar, quantificar e validar estatisticamente as mudanças estruturais nas exportações brasileiras entre 2018 e 2024, integrando inferência econométrica linear, aprendizado supervisionado regularizado e comunicação analítica interativa. Os \textbf{objetivos específicos} compreendem:
+\begin{enumerate}[noitemsep]
+    \item Consolidar e auditar os microdados oficiais do Comex Stat (2018--2024) em arquitetura dimensional (Modelo Estrela), tratando descontinuidades taxonômicas (revisão SH-2022), zeros estruturais de massa e omissões geográficas;
+    \item Estimar o efeito líquido da pandemia e do pós-pandemia sobre valor FOB, peso líquido e preço unitário via regressão multilinear log-linear com sazonalidade e erros-padrão robustos HAC, decompondo matematicamente preço versus volume e construindo a trajetória contrafactual;
+    \item Mensurar a heterogeneidade setorial (Fator Agregado e capítulos \texttt{CO\_SH2}) e geográfica (blocos econômicos) por meio de regressão ponderada em painel (WLS) com efeitos fixos e termos de interação;
+    \item Avaliar o desempenho preditivo fora da amostra de modelos lineares regularizados (Ridge $L_2$) frente a Mínimos Quadrados Ordinários (OLS) e a um \textit{baseline} sazonal sob validação temporal estrita;
+    \item Integrar integralmente os achados em três produtos consistentes: este artigo científico, um \textit{notebook} computacional reproduzível e um \textit{dashboard} interativo com simulador de cenários.
+\end{enumerate}
+
+A contribuição principal do trabalho reside na combinação de transparência interpretativa --- utilizando uma família coerente de modelos lineares e multilineares amplamente auditáveis --- com rigor metodológico no processamento de mais de 10 milhões de registros aduaneiros oficiais.
+
+% ==========================================================
+% 3.3 REFERENCIAL TEÓRICO E TRABALHOS RELACIONADOS
+% ==========================================================
+\chapter{Referencial Teórico e Trabalhos Relacionados}
+
+\section{Choques Pandêmicos e Comércio Internacional}
+
+A literatura sobre o comércio internacional durante a COVID-19 destaca o caráter dual do choque: uma retração inicial sincronizada de oferta e demanda no primeiro semestre de 2020, seguida por rápida recomposição da demanda global por bens físicos, superciclo de \textit{commodities} (alimentos, energia e minérios) e encarecimento de fretes marítimos entre 2021 e 2022 \cite{wto2021,baldwin2020}.
+
+Estudos voltados à economia brasileira apontam que a pauta exportadora apresentou resiliência agregada superior à média mundial devido à demanda asiática --- especialmente chinesa --- por soja, minério de ferro, carnes e petróleo, enquanto setores manufaturados (máquinas, equipamentos e indústria automotiva) sofreram quedas severas vinculadas à contração do Mercosul e à escassez global de insumos \cite{ipea2022,funcex2022}. Uma lacuna recorrente em boletins conjunturais consiste em avaliar o desempenho exportador apenas em dólares nominais ou em agregados anuais sem controle sazonal formal, dificultando isolar quanto da expansão pós-2020 decorreu de preços elevados e quanto refletiu ganho efetivo de \textit{quantum} embarcado.
+
+\section{Modelos Lineares em Séries Temporais, Painéis e Regularização $L_2$}
+
+Na econometria aplicada, modelos de regressão log-linear com variáveis indicadoras (\textit{dummies}) sazonais e de intervenção de regime constituem uma abordagem consagrada para análise de séries temporais interrompidas (\textit{Interrupted Time Series}), oferecendo interpretação direta em variações percentuais, baixa propensão ao sobreajuste em horizontes mensais moderados ($T = 84$) e compatibilidade com estimadores de covariância consistentes sob heterocedasticidade e autocorrelação (HAC) propostos por \citeonline{newey1987} e discutidos em \citeonline{wooldridge2020}.
+
+Em painéis multidimensionais (setor $\times$ bloco econômico $\times$ mês), a introdução de efeitos fixos e termos de interação permite isolar impactos diferenciais controlando características estruturais invariantes no tempo \cite{wooldridge2020}. Por outro lado, em tarefas preditivas com alta dimensionalidade de variáveis indicadoras (mais de mil pares setor--bloco), o estimador OLS convencional tende a apresentar elevada variância em subgrupos esparsos. Nesse contexto, a Regressão Ridge --- proposta por \citeonline{hoerl1970} e consolidada por \citeonline{hastie2009} --- acrescenta uma penalização quadrática $L_2$ sobre o vetor de coeficientes, reduzindo o erro quadrático médio fora da amostra pelo compromisso viés--variância.
+
+% ==========================================================
+% 3.4 METODOLOGIA E FUNDAMENTAÇÃO MATEMÁTICA
+% ==========================================================
+\chapter{Metodologia}
+
+\section{Delineamento, Fontes de Dados e Arquitetura}
+
+A pesquisa adota delineamento quantitativo, observacional e longitudinal sobre os microdados públicos de exportação do Ministério do Desenvolvimento, Indústria, Comércio e Serviços \cite{mdic2025} referentes ao período de janeiro de 2018 a dezembro de 2024 ($T = 84$ meses), integrados às oito tabelas auxiliares oficiais (\texttt{NCM}, \texttt{NCM\_SH}, \texttt{NCM\_UNIDADE}, \texttt{PAIS}, \texttt{PAIS\_BLOCO}, \texttt{UF}, \texttt{URF} e \texttt{VIA}). Os dados foram consolidados em um Modelo Estrela em DuckDB (\texttt{comex.duckdb}) e arquivos Parquet com compressão ZSTD, com integridade referencial integral (zero falhas de chave estrangeira) e relação N:M de países e blocos isolada na tabela ponte \texttt{bridge\_pais\_bloco}.
+
+Os anos foram segmentados nos três regimes analíticos do estudo: \textbf{Pré-Pandemia} (2018--2019, 24 meses), \textbf{Pandemia} (2020--2021, 24 meses) e \textbf{Pós-Pandemia} (2022--2024, 36 meses). A unidade fundamental de produto foi definida no nível de \textbf{Capítulo do Sistema Harmonizado} (\texttt{CO\_SH2}, 2 dígitos), assegurando continuidade histórica frente à revisão da NCM de 2022.
+
+\section{Fundamentação Matemática dos Modelos Adotados}
+
+\subsection{Identidade Preço--Quantum e Preço Unitário Agregado}
+
+Para neutralizar distorções causadas por microembarques ($\le 5\text{ kg}$) e zeros de arredondamento, o preço unitário agregado de qualquer recorte $i$ no mês $t$ é computado pela razão das somas (filtrando \texttt{NOT FL\_KG\_ZERO\_ESTRUTURAL} e \texttt{NOT FL\_VL\_FOB\_ZERO}):
+\begin{equation}
+    P_{i,t} = \frac{\sum_{r \in (i,t)} \text{VL\_FOB}_r}{\sum_{r \in (i,t)} \text{KG\_LIQUIDO}_r}, \qquad \text{VL\_FOB}_{i,t} = \text{KG\_LIQUIDO}_{i,t} \cdot P_{i,t}.
+\end{equation}
+Aplicando o logaritmo natural obtém-se a identidade aditiva exata:
+\begin{equation}
+    \ln(\text{VL\_FOB}_{i,t}) = \ln(\text{KG\_LIQUIDO}_{i,t}) + \ln(P_{i,t}).
+    \label{eq:identidade_log}
+\end{equation}
+
+\subsection{Modelo 1: Regressão Multilinear Temporal Log-Linear (OLS HAC)}
+
+Para cada série mensal agregada $Y_t \in \{\text{VL\_FOB}_t,\; \text{KG\_LIQUIDO}_t,\; P_t\}$ ($t = 1,\dots,84$), especifica-se:
+\begin{equation}
+    \ln(Y_t) = \beta_0 + \sum_{m=2}^{12} \gamma_m M_{m,t} + \beta_{\text{Pand}} D_t^{\text{Pand}} + \beta_{\text{Pos}} D_t^{\text{Pos}} + \varepsilon_t,
+    \label{eq:modelo1}
+\end{equation}
+em que $\beta_0$ é o intercepto (nível médio logarítmico de janeiro no período Pré-Pandemia), $M_{m,t} \in \{0,1\}$ são 11 \textit{dummies} mensais (referência: janeiro) que capturam a sazonalidade agrícola e industrial, $D_t^{\text{Pand}} = \mathbb{I}(\text{ano}_t \in \{2020,2021\})$, $D_t^{\text{Pos}} = \mathbb{I}(\text{ano}_t \in \{2022,2023,2024\})$ e $\varepsilon_t$ é o termo de erro aleatório.
+
+O vetor de parâmetros $\boldsymbol{\theta} = (\beta_0, \gamma_2, \dots, \gamma_{12}, \beta_{\text{Pand}}, \beta_{\text{Pos}})^\top$ é estimado por Mínimos Quadrados Ordinários (OLS):
+\begin{equation}
+    \hat{\boldsymbol{\theta}}_{\text{OLS}} = \arg\min_{\boldsymbol{\theta}} \sum_{t=1}^{T} \left(\ln Y_t - \mathbf{x}_t^\top \boldsymbol{\theta}\right)^2 = (\mathbf{X}^\top \mathbf{X})^{-1}\mathbf{X}^\top \mathbf{y}.
+    \label{eq:ols_obj}
+\end{equation}
+A exclusão de uma tendência linear global $t$ simultânea às \textit{dummies} de regime foi validada via Fator de Inflação da Variância (VIF): com $t$, obteve-se $\text{VIF}(D^{\text{Pos}}) = 13{,}00$ (multicolinearidade severa); sem $t$, o VIF reduz-se a $1{,}43$. Para inferência robusta sob autocorrelação serial e heterocedasticidade, aplica-se a matriz de covariância HAC de Newey--West \cite{newey1987} com janela $L = 3$.
+
+Pela linearidade do estimador OLS sob matriz $\mathbf{X}$ idêntica e pela Equação~\eqref{eq:identidade_log}, a decomposição dos efeitos de intervenção satisfaz exatamente:
+\begin{equation}
+    \hat{\beta}_k^{(\text{FOB})} = \hat{\beta}_k^{(\text{KG})} + \hat{\beta}_k^{(P)}, \qquad k \in \{\text{Pand}, \text{Pos}\},
+    \label{eq:decomposicao}
+\end{equation}
+com variação percentual exata $\Delta\%_k = 100 \cdot \left(e^{\hat{\beta}_k} - 1\right)$. A série \textbf{contrafactual sem pandemia} é calculada impondo $D_t^{\text{Pand}} = D_t^{\text{Pos}} = 0$ e aplicando o fator de correção log-normal de Duan ($\hat{s} = \frac{1}{T}\sum_{t=1}^T e^{\hat{\varepsilon}_t}$) para neutralizar o viés de Jensen:
+\begin{equation}
+    \hat{Y}_t^{\text{CF}} = \hat{s} \cdot \exp\!\left(\hat{\beta}_0 + \sum_{m=2}^{12} \hat{\gamma}_m M_{m,t}\right).
+    \label{eq:contrafactual}
+\end{equation}
+
+\subsection{Modelo 2A: Regressão Ponderada em Painel com Interações (WLS)}
+
+No grão Capítulo \texttt{CO\_SH2} ($i$) $\times$ Bloco Econômico ($b$) $\times$ Mês ($t$), avalia-se a heterogeneidade estrutural controlando efeitos fixos de capítulo ($\alpha_i$), bloco ($\lambda_b$) e mês ($\gamma_{m(t)}$), com termos de interação entre regime, Fator Agregado $G_i \in \{\text{Básicos}, \text{Semimanufaturados}\}$ (referência: Manufaturados) e Bloco Econômico $B_b$ (referência: Mercosul):
+\begin{align}
+    \ln(Y_{i,b,t}) &= \alpha_i + \lambda_b + \gamma_{m(t)} + \beta_1 D_t^{\text{Pand}} + \beta_2 D_t^{\text{Pos}} \nonumber \\
+    &\quad + \sum_{g} \delta_{g,1}(D_t^{\text{Pand}} \cdot G_{i,g}) + \sum_{g} \delta_{g,2}(D_t^{\text{Pos}} \cdot G_{i,g}) \nonumber \\
+    &\quad + \sum_{b} \theta_{b,1}(D_t^{\text{Pand}} \cdot B_b) + \sum_{b} \theta_{b,2}(D_t^{\text{Pos}} \cdot B_b) + \varepsilon_{i,b,t}.
+    \label{eq:modelo2a}
+\end{align}
+A estimação utiliza Mínimos Quadrados Ponderados (WLS), minimizando $\sum_{i,b,t} w_{i,b} \left(\ln Y_{i,b,t} - \mathbf{x}_{i,b,t}^\top \boldsymbol{\theta}\right)^2$, onde o peso exógeno $w_{i,b}$ corresponde à média mensal de \texttt{VL\_FOB} do par $(i,b)$ no Pré-Pandemia (2018--2019). Os erros-padrão são clusterizados por capítulo \texttt{CO\_SH2} (96 clusters).
+
+\subsection{Modelo 2B: Previsão Supervisionada com Regularização Ridge ($L_2$)}
+
+Para prever $\ln(\text{VL\_FOB}_{i,b,t})$ um passo à frente utilizando exclusivamente variáveis defasadas ($\ln\text{VL\_FOB}_{t-1}, t-3, t-12$, média móvel 3M, $\ln\text{KG}_{t-1}$, $\log_{10} P_{t-1}$ winsorizado em $[P_{01}, P_{99}]$ por \texttt{CO\_SH2}, participação modal marítima, $\ln(1+\text{UFs}_{t-1})$ e \textit{dummies} de 1.011 pares \texttt{CO\_SH2}$\times$Bloco, mês e regime, totalizando $p = 1.035$ atributos), compara-se o estimador OLS à \textbf{Regressão Ridge ($L_2$)}:
+\begin{equation}
+    \hat{\boldsymbol{\beta}}_{\text{Ridge}}(\alpha) = \arg\min_{\boldsymbol{\beta}} \left\{ \sum_{n=1}^{N} \left(y_n - \beta_0 - \mathbf{z}_n^\top \boldsymbol{\beta}\right)^2 + \alpha \sum_{j=1}^{p} \beta_j^2 \right\}, \qquad \alpha > 0,
+    \label{eq:ridge}
+\end{equation}
+com solução analítica fechada $\hat{\boldsymbol{\beta}}_{\text{Ridge}} = (\mathbf{Z}^\top \mathbf{Z} + \alpha \mathbf{I}_p)^{-1}\mathbf{Z}^\top \mathbf{y}$ e padronização \textit{z-score} ajustada estritamente no treino. A retransformação para dólares adota a mediana condicional $\hat{Y}_{i,b,t} = \exp(\hat{y}_{i,b,t})$, evitando amplificação por heterocedasticidade de cauda sobre fluxos bilionários.
+
+\section{Métricas de Avaliação e Estratégia de Validação}
+
+As métricas escolhidas combinam qualidade de ajuste estatístico e erro preditivo ponderado por relevância monetária:
+\begin{align}
+    R^2_{\text{adj}} &= 1 - \left(1 - \frac{\sum_{n=1}^N (y_n - \hat{y}_n)^2}{\sum_{n=1}^N (y_n - \bar{y})^2}\right)\frac{N - 1}{N - p - 1}, &
+    \text{RMSE} &= \sqrt{\frac{1}{N}\sum_{n=1}^{N} (y_n - \hat{y}_n)^2}, \label{eq:met1} \\
+    \text{MAE} &= \frac{1}{N}\sum_{n=1}^{N} |y_n - \hat{y}_n|, &
+    \text{MAPE} &= \frac{100}{N}\sum_{n=1}^{N} \left|\frac{y_n - \hat{y}_n}{y_n}\right|, \label{eq:met2} \\
+    \text{WAPE} &= \frac{\sum_{n=1}^{N} |y_n - \hat{y}_n|}{\sum_{n=1}^{N} |y_n|} \times 100\%. \label{eq:met3}
+\end{align}
+O \textbf{WAPE} (\textit{Weighted Absolute Percentage Error}) em dólares é particularmente adequado ao comércio exterior, pois pondera os erros proporcionalmente ao valor FOB, impedindo que pequenos embarques distorçam a métrica global. No Modelo 2B, aplica-se validação temporal estrita sem vazamento de futuro: \textbf{Treino} (2019--2022; $n=42.418$), \textbf{Validação} (2023; $n=10.875$, para seleção de $\alpha \in [0{,}1;\; 250]$) e \textbf{Teste final} (2024; $n=10.874$), frente ao \textbf{Baseline Sazonal} ($\hat{y}_{i,b,t} = y_{i,b,t-12}$).
+
+% ==========================================================
+% 3.5 ANÁLISE EXPLORATÓRIA E PREPARAÇÃO DOS DADOS
+% ==========================================================
+\chapter{Análise Exploratória e Preparação dos Dados}
+
+A auditoria automatizada (\texttt{src/quality\_check.py} e \texttt{relatorio\_qualidade.md}) sobre os $10.010.329$ registros entre 2018 e 2024 fundamentou quatro decisões essenciais de preparação:
+
+\begin{enumerate}[noitemsep]
+    \item \textbf{Quebra longitudinal SH-2022 na NCM:} a revisão da NCM em abril de 2022 tornou descontínuos $1.339$ dos $9.473$ códigos \texttt{CO\_NCM} de 8 dígitos ($14{,}13\%$, somando US\$~20,23 bilhões). Ao agregar para Capítulos \texttt{CO\_SH2}, $96$ dos $97$ capítulos permanecem contínuos ($100\%$ dos capítulos mercantis \texttt{01}--\texttt{97}, cobrindo $99{,}89\%$ do \texttt{VL\_FOB}); apenas o capítulo especial \texttt{99} (\textit{Transações especiais}) encerrou-se em 2021 e foi excluído das séries longitudinais.
+    \item \textbf{Zeros estruturais em \texttt{KG\_LIQUIDO} e arredondamento:} identificaram-se $821.891$ registros ($8{,}21\%$) com \texttt{VL\_FOB > 0} e \texttt{KG\_LIQUIDO = 0} (US\$~845,24 milhões; $0{,}0433\%$ do total), causados por unidades não mássicas (quilates no Cap.~71 e unidades) e embarques leves ($<0{,}5\text{ kg}$), além de $25.349$ registros ($0{,}2532\%$) com \texttt{VL\_FOB = 0}. O filtro \texttt{NOT FL\_KG\_ZERO\_ESTRUTURAL AND NOT FL\_VL\_FOB\_ZERO} preserva $9.163.089$ registros e $99{,}9567\%$ do valor FOB total.
+    \item \textbf{Omissão geográfica:} registros com UF \texttt{ND} ($72.901$ linhas; $0{,}80\%$ do FOB), \texttt{RE} ($8.912$ linhas) e país especial \texttt{990} (\textit{Provisão de Navios e Aeronaves}, $1.739$ linhas; $0{,}09\%$) foram mantidos nas séries nacionais agregadas, porém filtrados (\texttt{FL\_UF\_OFICIAL = TRUE} e \texttt{NOT FL\_PAIS\_ESPECIAL}) nos modelos por bloco (Modelos 2A e 2B).
+    \item \textbf{Outliers em preço implícito:} sob o critério Tukey em $\log_{10}(\text{preco\_implicito})$ intra-\texttt{CO\_SH2}, $2{,}56\%$ dos registros válidos são atípicos ($60{,}9\%$ da cauda superior com \texttt{KG\_LIQUIDO <= 5 kg}). Por isso, adotou-se a razão das somas para preços agregados e winsorização $[P_{01}, P_{99}]$ intra-\texttt{CO\_SH2} na variável explicativa $\log_{10}(P_{t-1})$ do Modelo 2B.
+\end{enumerate}
+
+A análise exploratória confirmou mudança estrutural em dois estágios (Kruskal--Wallis $p < 10^{-10}$): as exportações médias passaram de US\$~226,51 bi/ano no Pré-Pandemia ($691{,}83$ mi ton/ano; US\$~327,40/ton) para US\$~245,00 bi/ano na Pandemia ($+8{,}16\%$, com volume estagnado em $+1{,}02\%$ e preços $+7{,}07\%$) e alcançaram US\$~336,96 bi/ano no Pós-Pandemia ($+48{,}76\%$, combinando preços $+31{,}25\%$ e volume $+13{,}34\%$). A Figura~\ref{fig:eda_serie} apresenta a série mensal consolidada.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{Figuras/fig01_serie_mensal_fob_kg.png}
+    \caption{Evolução mensal do valor exportado (\texttt{VL\_FOB}) e do volume físico (\texttt{KG\_LIQUIDO}) das exportações brasileiras (2018--2024).}
+    \label{fig:eda_serie}
+\end{figure}
+
+% ==========================================================
+% 3.6 DESENVOLVIMENTO E IMPLEMENTAÇÃO DA SOLUÇÃO
+% ==========================================================
+\chapter{Desenvolvimento e Implementação da Solução}
+
+A solução computacional foi desenvolvida em Python~3.12 com arquitetura modular em quatro camadas integradas:
+\begin{itemize}[noitemsep]
+    \item \textbf{Engenharia de Dados (\texttt{src/etl.py} e \texttt{src/quality\_check.py}):} reconstrução determinística do banco analítico \texttt{comex.duckdb} em menos de 10 segundos a partir das partições anuais Parquet (\texttt{data/processed/fato\_por\_ano/}).
+    \item \textbf{Modelagem Estatística e ML (\texttt{src/modeling.py}):} implementação reproduzível dos Modelos 1, 2A e 2B utilizando \texttt{duckdb}, \texttt{pandas}, \texttt{numpy}, \texttt{scipy}, \texttt{statsmodels} e \texttt{scikit-learn}. Todos os resultados são persistidos em 16 tabelas Parquet e metadados JSON em \texttt{data/processed/modeling/}.
+    \item \textbf{Notebook Computacional (\texttt{notebook/03\_modelagem\_validacao.ipynb}):} \textit{notebook} executável de ponta a ponta que carrega o banco, roda os diagnósticos de pressupostos e exporta as figuras \texttt{fig07} a \texttt{fig11} em 300~dpi.
+    \item \textbf{Dashboard Interativo (\texttt{app/dashboard.py}):} aplicação desenvolvida em \textbf{Streamlit} e \textbf{Plotly}, consumindo diretamente os artefatos pré-computados (garantindo 100\% de consistência numérica) em quatro abas: Panorama dinâmico, Contrafactual e Decomposição Preço--Volume (96 capítulos), Painel WLS + OLS vs.\ Ridge e Simulador \textit{What-If} baseado na equação linear estimada.
+\end{itemize}
+
+\begin{lstlisting}[language=Python,caption={Trecho da estimação OLS robusta (HAC) e geração do contrafactual no módulo src/modeling.py}]
+ols_raw = sm.OLS(y_log, X).fit()
+ols_hac = ols_raw.get_robustcov_results(cov_type="HAC", maxlags=3)
+
+smearing = float(np.mean(np.exp(y_log - ols_raw.fittedvalues.values)))
+X_cf = X.copy()
+X_cf["D_Pandemia"] = 0.0
+X_cf["D_Pos_Pandemia"] = 0.0
+y_nivel_cf = np.exp(ols_hac.get_prediction(X_cf).predicted_mean) * smearing
+\end{lstlisting}
+
+% ==========================================================
+% 3.7 RESULTADOS E DISCUSSÃO
+% ==========================================================
+\chapter{Resultados e Discussão}
+
+\section{Modelo 1: Impacto Líquido, Contrafactual e Decomposição Preço vs.\ Volume}
+
+A Tabela~\ref{tab:m1_brasil} apresenta as estimativas do Modelo~1 para o agregado nacional. O teste $F$ conjunto confirma mudança estrutural altamente significativa nos três indicadores ($p = 5{,}92 \times 10^{-35}$ para \texttt{VL\_FOB}, $p = 1{,}50 \times 10^{-5}$ para \texttt{KG\_LIQUIDO} e $p = 1{,}14 \times 10^{-21}$ para preço unitário). Os resíduos não rejeitam normalidade (Shapiro--Wilk $p > 0{,}06$ nas três séries), enquanto a presença de autocorrelação (Durbin--Watson entre $0{,}49$ e $1{,}61$) e heterocedasticidade justifica o uso dos erros-padrão robustos HAC.
+
+\begin{table}[H]
+\centering
+\caption{Modelo 1 (OLS Log-Linear HAC, $T=84$ meses) --- Brasil Total: decomposição exata Preço vs.\ Volume.}
+\label{tab:m1_brasil}
+\footnotesize
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Variável ($Y_t$)} & \textbf{$R^2_{\text{adj}}$} & \textbf{MAPE} & \textbf{$\hat{\beta}_{\text{Pand}}$ ($\Delta\%$)} & \textbf{$p_{\text{Pand}}$} & \textbf{$\hat{\beta}_{\text{Pos}}$ ($\Delta\%$)} & \textbf{$p_{\text{Pos}}$} & \textbf{Teste $F$ ($p$)} \\
+\midrule
+\texttt{VL\_FOB} & 0,7785 & 7,35\% & $+0{,}0612$ ($+6{,}32\%$) & 0,3246 & $+0{,}3943$ ($+48{,}33\%$) & $8{,}7\times 10^{-36}$ & 297,66 ($<10^{-34}$) \\
+\texttt{KG\_LIQUIDO} & 0,6511 & 6,68\% & $+0{,}0084$ ($+0{,}85\%$) & 0,7067 & $+0{,}1206$ ($+12{,}82\%$) & $1{,}6\times 10^{-5}$ & 13,07 ($1{,}5\times 10^{-5}$) \\
+Preço Unitário & 0,5846 & 7,53\% & $+0{,}0528$ ($+5{,}42\%$) & 0,3944 & $+0{,}2737$ ($+31{,}48\%$) & $1{,}3\times 10^{-22}$ & 103,83 ($<10^{-20}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Dois achados centrais destacam-se na Tabela~\ref{tab:m1_brasil} e na Figura~\ref{fig:m1_cf}:
+\begin{itemize}[noitemsep]
+    \item \textbf{Dominância do efeito preço:} confirma-se exatamente a identidade $\hat{\beta}_{\text{FOB}} = \hat{\beta}_{\text{KG}} + \hat{\beta}_P$. Na Pandemia, $0{,}0084 + 0{,}0528 = 0{,}0612$ ($86{,}2\%$ atribuível a preço e volume fisicamente estagnado em $+0{,}85\%$, $p=0{,}707$). No Pós-Pandemia, $0{,}1206 + 0{,}2737 = 0{,}3943$, mostrando que \textbf{69,4\% do salto estrutural resultou de preços mais elevados} ($+31{,}48\%$) e \textbf{30,6\% de expansão física} ($+12{,}82\%$).
+    \item \textbf{Excedente sobre o contrafactual:} entre 2020 e 2024, as exportações brasileiras acumularam saldo líquido adicional de \textbf{US\$~361,30 bilhões} acima da trajetória contrafactual sem pandemia (US\$~$+34{,}17$ bi em 2020--2021 e US\$~$+327{,}12$ bi em 2022--2024), acompanhado de $+282{,}31$ milhões de toneladas adicionais.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Figuras/fig07_modelo1_contrafactual_brasil.png}
+    \caption{Modelo 1 (Brasil Total): trajetórias observadas versus contrafactual sem pandemia (IC 95\%) para valor FOB, volume físico e preço unitário.}
+    \label{fig:m1_cf}
+\end{figure}
+
+\section{Heterogeneidade Setorial e Geográfica (Capítulos e Modelo 2A)}
+
+Embora o efeito da Pandemia no agregado nacional não seja significativo ($+6{,}32\%$; $p=0{,}325$), a desagregação por Fator Agregado e pelos 10 maiores capítulos \texttt{CO\_SH2} (Tabela~\ref{tab:m1_setores} e Figura~\ref{fig:m1_setores}) revela um \textbf{efeito de compensação intersetorial}. Durante 2020--2021, \textbf{Produtos Básicos} expandiram $+16{,}92\%$ ($p=0{,}026$) e \textbf{Semimanufaturados} cresceram $+13{,}21\%$ ($p=0{,}040$), liderados por Minérios (Cap.~26, $+49{,}0\%$), Açúcares (Cap.~17, $+50{,}2\%$) e Carnes (Cap.~02, $+19{,}8\%$). Em contrapartida, \textbf{Manufaturados} retraíram $-11{,}69\%$ ($p=0{,}053$), com quedas acentuadas em \textbf{Máquinas} (Cap.~84, $-28{,}9\%$) e \textbf{Veículos} (Cap.~87, $-29{,}5\%$). No Pós-Pandemia, Básicos aceleraram para $+63{,}20\%$ (Petróleo Cap.~27 $+89{,}2\%$, Soja Cap.~12 $+51{,}8\%$), enquanto Máquinas permaneceram estagnadas ($-0{,}9\%$; $p=0{,}850$).
+
+\begin{table}[H]
+\centering
+\caption{Modelo 1 por Fator Agregado e principais capítulos \texttt{CO\_SH2} (\texttt{VL\_FOB}, OLS HAC).}
+\label{tab:m1_setores}
+\footnotesize
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Recorte / Capítulo \texttt{CO\_SH2}} & \textbf{Fator Agreg.} & \textbf{$R^2_{\text{adj}}$} & \textbf{Pandemia (\%)} & \textbf{Pós-Pandemia (\%)} & \textbf{$p_{\text{Pos}}$} \\
+\midrule
+Fator: Produtos Básicos & Básicos & 0,783 & $+16{,}92\%^{*}$ & $+63{,}20\%^{***}$ & $<10^{-28}$ \\
+Fator: Semimanufaturados & Semimanuf. & 0,719 & $+13{,}21\%^{*}$ & $+51{,}88\%^{***}$ & $<10^{-20}$ \\
+Fator: Produtos Manufaturados & Manufat. & 0,653 & $-11{,}69\%$ & $+26{,}46\%^{***}$ & $<10^{-12}$ \\
+\midrule
+Cap.~27 --- Combustíveis/Petróleo & Básicos & 0,572 & $+3{,}42\%$ & $+89{,}16\%^{***}$ & $<10^{-19}$ \\
+Cap.~12 --- Soja e Oleaginosas & Básicos & 0,727 & $-16{,}82\%$ & $+51{,}81\%^{***}$ & $3{,}9\times 10^{-4}$ \\
+Cap.~26 --- Minérios e Escórias & Básicos & 0,371 & $+49{,}02\%^{**}$ & $+38{,}91\%^{***}$ & $<10^{-8}$ \\
+Cap.~02 --- Carnes e Miudezas & Básicos & 0,737 & $+19{,}75\%^{**}$ & $+66{,}24\%^{***}$ & $<10^{-15}$ \\
+Cap.~17 --- Açúcares & Semimanuf. & 0,725 & $+50{,}20\%^{***}$ & $+141{,}70\%^{***}$ & $<10^{-10}$ \\
+Cap.~84 --- Máquinas e Aparelhos & Manufat. & 0,493 & $-28{,}92\%^{***}$ & $-0{,}92\%$ & $0{,}8497$ \\
+Cap.~87 --- Veículos Automóveis & Manufat. & 0,411 & $-29{,}54\%^{**}$ & $+13{,}94\%$ & $0{,}1249$ \\
+\bottomrule
+\multicolumn{6}{l}{\footnotesize Significância HAC: $^{*}p<0{,}05$; $^{**}p<0{,}01$; $^{***}p<0{,}001$.}
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{Figuras/fig08_decomposicao_preco_volume_setores.png}
+    \caption{Decomposição exata $\hat{\beta}_{\text{FOB}} = \hat{\beta}_{\text{KG}} + \hat{\beta}_P$ no Pós-Pandemia (Painel A) e assimetria setorial nos Top 10 capítulos \texttt{CO\_SH2} (Painel B).}
+    \label{fig:m1_setores}
+\end{figure}
+
+O \textbf{Modelo 2A (WLS em painel com $N = 80.646$ observações e 96 clusters \texttt{CO\_SH2})} confirma essa dinâmica ao cruzar setor e destino ($R^2_{\text{adj}} = 0{,}6960$ para \texttt{VL\_FOB}, $0{,}8383$ para \texttt{KG\_LIQUIDO} e $0{,}9326$ para preço unitário). Na categoria base (\textit{Manufaturados $\times$ Mercosul}), a retração pandêmica atingiu \textbf{$-26{,}00\%$} ($p = 0{,}0043$). No Pós-Pandemia, os termos de interação estimam prêmios estatisticamente significativos de \textbf{$+51{,}95\%$} para \textbf{Básicos} ($p = 2{,}01 \times 10^{-7}$) e \textbf{$+27{,}63\%$} para \textbf{Semimanufaturados} ($p = 0{,}0396$) acima dos Manufaturados (Figura~\ref{fig:m2a_heat}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{Figuras/fig09_modelo2a_heatmap_bloco_fator.png}
+    \caption{Modelo 2A (WLS com Efeitos Fixos e Interações): mapa de calor das variações percentuais estimadas em \texttt{VL\_FOB} por Bloco Econômico e Fator Agregado frente ao Pré-Pandemia.}
+    \label{fig:m2a_heat}
+\end{figure}
+
+\section{Modelo 2B: Validação Temporal Preditiva (Baseline vs.\ OLS vs.\ Ridge $L_2$)}
+
+A Tabela~\ref{tab:m2b_comp} sintetiza o desempenho fora da amostra na validação (2023) e no teste final (2024). O hiperparâmetro ótimo da penalização $L_2$ selecionado em 2023 foi $\alpha = 2{,}0$ ($\text{RMSE}_{\log} = 1{,}0351$; Figura~\ref{fig:m2b_comp}A).
+
+\begin{table}[H]
+\centering
+\caption{Modelo 2B --- Comparativo preditivo fora da amostra no grão \texttt{CO\_SH2} $\times$ Bloco $\times$ Mês ($1.035$ \textit{features}).}
+\label{tab:m2b_comp}
+\footnotesize
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Conjunto} & \textbf{Modelo} & \textbf{$R^2_{\log}$} & \textbf{RMSE$_{\log}$} & \textbf{MAE$_{\log}$} & \textbf{$R^2_{\text{US\$}}$} & \textbf{RMSE (US\$ mi)} & \textbf{WAPE (\%)} \\
+\midrule
+\multirow{3}{*}{Validação (2023)}
+ & Baseline Sazonal ($t-12$) & 0,7910 & 1,4310 & 0,8441 & 0,8987 & 55,57 & 35,62\% \\
+ & Regressão Linear (OLS)    & 0,8864 & 1,0550 & 0,6431 & 0,8012 & 77,86 & 32,08\% \\
+ & \textbf{Regressão Ridge ($\alpha=2$)} & \textbf{0,8906} & \textbf{1,0351} & \textbf{0,6222} & 0,8198 & 74,13 & \textbf{29,36\%} \\
+\midrule
+\multirow{3}{*}{Teste (2024)}
+ & Baseline Sazonal ($t-12$) & 0,8053 & 1,3625 & 0,8078 & 0,8466 & 61,78 & 38,21\% \\
+ & Regressão Linear (OLS)    & 0,8930 & 1,0100 & 0,6192 & 0,8629 & 58,42 & 30,66\% \\
+ & \textbf{Regressão Ridge ($\alpha=2$)} & \textbf{0,8951} & \textbf{0,9999} & \textbf{0,6018} & \textbf{0,8853} & \textbf{53,43} & \textbf{29,04\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No conjunto de teste 2024 ($n = 10.874$), a \textbf{Regressão Ridge ($\alpha = 2$)} superou tanto o \textit{Baseline} Sazonal quanto o OLS em \textbf{todas as seis métricas avaliadas}: elevou o $R^2_{\log}$ de $0{,}8053$ para $0{,}8951$ ($+8{,}98$ p.p.), reduziu o WAPE em dólares de $38{,}21\%$ para $29{,}04\%$ ($-9{,}17$ p.p.; redução relativa de $24{,}0\%$) e diminuiu o RMSE monetário em US\$~4,99 milhões frente ao OLS sem regularização. Os resíduos no teste 2024 apresentam distribuição simétrica centrada próxima de zero (média $+0{,}005$; mediana $+0{,}038$; Figura~\ref{fig:m2b_res}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Figuras/fig10_modelo2b_ridge_tuning_comparativo.png}
+    \caption{Seleção do hiperparâmetro $\alpha$ do Ridge na validação 2023 (Painel A) e comparativo de WAPE e RMSE no teste 2024 (Painel B).}
+    \label{fig:m2b_comp}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Figuras/fig11_modelo2b_diagnostico_residuos.png}
+    \caption{Diagnóstico do Modelo Ridge ($\alpha=2$) no teste 2024: valores observados versus previstos em escala logarítmica (Painel A) e distribuição dos resíduos (Painel B).}
+    \label{fig:m2b_res}
+\end{figure}
+
+\section{Limitações e Possibilidades de Aplicação}
+
+Entre as limitações metodológicas destacam-se: (i) a janela pré-pandemia de 24 meses (2018--2019), que restringe a estimação de tendências seculares independentes dos regimes pandêmicos; (ii) a ausência de variáveis macroeconômicas externas à base Comex Stat (taxa de câmbio PTAX, frete marítimo internacional e PIB dos parceiros); e (iii) a agregação em \texttt{CO\_SH2}, necessária pela revisão SH-2022, que engloba nichos heterogêneos dentro de alguns capítulos industriais. Apesar disso, a arquitetura desenvolvida possui aplicação direta no monitoramento comercial setorial e na simulação de cenários de preço e volume disponibilizada no \textit{dashboard} Streamlit.
+
+% ==========================================================
+% 3.8 CONCLUSÃO
+% ==========================================================
+\chapter{Conclusão}
+
+Este trabalho investigou o impacto da pandemia da COVID-19 e a retomada das exportações brasileiras entre 2018 e 2024 a partir de 10,01 milhões de registros aduaneiros oficiais. Em resposta à questão central de pesquisa, os modelos lineares demonstraram uma \textbf{mudança estrutural assimétrica em dois estágios}: estagnação física e forte divergência setorial em 2020--2021 (expansão de Básicos em $+16{,}92\%$ contra queda de Manufaturados em $-11{,}69\%$, atingindo $-26{,}00\%$ no Mercosul), seguida por expansão expressiva em 2022--2024 ($+48{,}33\%$ em \texttt{VL\_FOB}, com excedente acumulado de US\$~361,30 bilhões sobre o contrafactual), explicada em $69{,}4\%$ pelo choque de preços unitários e em $30{,}6\%$ pelo ganho de volume físico.
+
+Na dimensão preditiva, comprovou-se que a regularização linear $L_2$ (Ridge, $\alpha = 2$) melhora de maneira consistente a generalização temporal fora da amostra em painéis comerciais de alta dimensionalidade (WAPE $= 29{,}04\%$ e $R^2_{\log} = 0{,}8951$ em 2024), superando tanto o \textit{baseline} sazonal quanto o OLS. Todos os produtos obrigatórios --- artigo, \textit{notebook} reproduzível e \textit{dashboard} interativo --- compartilham a mesma camada de artefatos, garantindo coerência integral. Como continuidade futura, sugere-se a incorporação de covariáveis macroeconômicas (câmbio e preços internacionais de \textit{commodities}) e tabelas de correlação De--Para SH-2017/SH-2022 para modelagem em 8 dígitos (\texttt{CO\_NCM}).
+
+\section*{Declaração de Uso de Ferramentas de Inteligência Artificial}
+Em conformidade com as diretrizes de integridade acadêmica da disciplina, declara-se que ferramentas de inteligência artificial generativa foram utilizadas como apoio na estruturação de código Python/Streamlit, formatação \LaTeX{} e organização editorial. Todas as escolhas metodológicas, auditorias de qualidade, validações estatísticas e interpretações críticas são de responsabilidade exclusiva da equipe autora.
+
+% ==========================================================
+% 3.9 REFERÊNCIAS ABNT
+% ==========================================================
+\postextual
+\bibliography{referencias}
+
+\end{document}
