@@ -2,6 +2,8 @@
 
 Pipeline completo de Engenharia de Dados (Modelo Estrela em Parquet + DuckDB), Auditoria de Qualidade, Análise Exploratória (Parte 1), **Modelagem Linear Multivariada (OLS HAC, WLS em Painel e Regressão Ridge $L_2$)**, **Dashboard Interativo em Streamlit** e **Artigo Científico ABNT (`abntex2`)** (Parte 2 — Trabalho Final) sobre os microdados oficiais de exportação do **MDIC / Comex Stat** (`2018`–`2024`, `10.010.329` registros).
 
+> **Dashboard Interativo Online (Streamlit Cloud):** https://3jzouxjd5dmjedcsxmi3k9.streamlit.app/
+
 ---
 
 ## Como rodar em outro computador (sem precisar baixar os CSVs brutos de 640 MB)
